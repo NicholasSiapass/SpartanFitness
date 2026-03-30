@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpartanFitnessAcademy | Modern Warrior Training for Women</title>
+    <meta name="description" content="Premium women-centric fitness academy specializing in Muay Thai and Functional high-intensity interval training.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --black:   #0a0a0a;
+            --dark:    #111111;
+            --dark2:   #1a1a1a;
+            --dark3:   #222222;
+            --mid:     #333333;
+            --muted:   #666666;
+            --light:   #999999;
+            --white:   #ffffff;
+            --red:     #c0392b;
+            --red-h:   #a93226;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .display {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            line-height: 1.1; 
+            letter-spacing: -.01em;
+            text-transform: uppercase;
+            padding: 10px 0; 
+        }
+        
+        .label {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--red);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background .2s, color .2s, transform .15s;
+        }
+        .btn-red { background: var(--red); color: var(--white); }
+        .btn-red:hover { background: var(--red-h); transform: translateY(-2px); }
+        .btn-ghost { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn-ghost:hover { background: var(--white); color: var(--black); }
+
+        /* ─── NAV ─── */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(10,10,10,.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--dark3);
+            transition: border-color .3s;
+        }
+        header.scrolled { border-color: var(--red); }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo img {
+            height: 42px;
+            width: auto;
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+        .nav-links a {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 13px; font-weight: 700;
+            letter-spacing: .14em; text-transform: uppercase;
+            color: var(--light); text-decoration: none; transition: color .2s;
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+
+        .hamburger {
+            display: none; background: none; border: none;
+            color: var(--white); font-size: 22px; cursor: pointer;
+        }
+
+        .mobile-drawer {
+            display: none;
+            position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+            background: var(--dark); z-index: 99;
+            padding: 40px; flex-direction: column;
+        }
+        .mobile-drawer.open { display: flex; }
+        .mobile-drawer a {
+            display: block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 32px; font-weight: 800;
+            letter-spacing: .04em; text-transform: uppercase;
+            color: var(--white); text-decoration: none;
+            padding: 16px 0; border-bottom: 1px solid var(--dark3);
+            transition: color .15s;
+        }
+        .mobile-drawer a:hover { color: var(--red); }
+        .mobile-drawer .btn { margin-top: 32px; justify-content: center; }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative; height: 100vh; min-height: 700px;
+            display: flex; align-items: flex-end; overflow: hidden;
+        }
+        .hero-bg { position: absolute; inset: 0; }
+        .hero-bg img {
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center 30%;
+            filter: brightness(.45);
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                linear-gradient(to right, rgba(10,10,10,.88) 0%, rgba(10,10,10,.3) 60%, transparent 100%),
+                linear-gradient(to top, rgba(10,10,10,.92) 0%, transparent 55%);
+        }
+        .hero-slash {
+            position: absolute; top: 0; bottom: 0; left: 52%;
+            width: 4px; background: var(--red);
+            transform: skewX(-6deg); opacity: .6;
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            max-width: 1400px; margin: 0 auto; width: 100%;
+            padding: 0 40px 80px;
+        }
+        .hero-eyebrow {
+            margin-bottom: 20px; display: flex; align-items: center; gap: 14px;
+            opacity: 0; animation: slideRight .6s .2s forwards;
+        }
+        .hero-eyebrow::before { content: ''; width: 40px; height: 3px; background: var(--red); }
+        .hero h1 {
+            font-size: clamp(68px, 10vw, 140px); color: var(--white);
+            margin-bottom: 16px; max-width: 900px;
+            opacity: 0; animation: slideRight .6s .35s forwards;
+            overflow: visible;
+        }
+        .hero h1 .accent { color: var(--red); }
+        .hero-sub {
+            font-size: 16px; font-weight: 300;
+            color: rgba(255,255,255,.65); max-width: 480px;
+            line-height: 1.7; margin-bottom: 40px;
+            opacity: 0; animation: slideRight .6s .5s forwards;
+        }
+        .hero-ctas {
+            display: flex; gap: 16px; flex-wrap: wrap;
+            opacity: 0; animation: slideRight .6s .65s forwards;
+        }
+        .hero-stats {
+            display: flex; gap: 0; margin-top: 64px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            opacity: 0; animation: fadeIn .6s .85s forwards;
+        }
+        .hero-stat {
+            flex: 1; padding: 24px 0 0;
+            border-right: 1px solid rgba(255,255,255,.1);
+        }
+        .hero-stat:last-child { border-right: none; }
+        .hero-stat + .hero-stat { padding-left: 40px; }
+        .hero-stat-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 48px; font-weight: 900; color: var(--white); line-height: 1;
+        }
+        .hero-stat-num em { color: var(--red); font-style: normal; }
+        .hero-stat-label {
+            font-size: 11px; font-weight: 500;
+            letter-spacing: .14em; text-transform: uppercase;
+            color: var(--muted); margin-top: 4px;
+        }
+
+        /* ─── MARQUEE ─── */
+        .marquee-strip { background: var(--red); overflow: hidden; padding: 14px 0; }
+        .marquee-track { display: flex; animation: marquee 18s linear infinite; width: max-content; }
+        .marquee-item {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 14px; font-weight: 700;
+            letter-spacing: .18em; text-transform: uppercase;
+            color: rgba(255,255,255,.9); padding: 0 48px;
+            white-space: nowrap; display: flex; align-items: center; gap: 48px;
+        }
+        .marquee-item::after { content: '✦'; color: rgba(255,255,255,.4); font-size: 10px; }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /* ─── SECTION WRAP ─── */
+        .wrap { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+        section { padding: 100px 0; }
+        .section-head { margin-bottom: 60px; }
+        .section-title { font-size: clamp(40px, 5vw, 72px); color: var(--white); margin-top: 12px; }
+        .section-title .accent { color: var(--red); }
+
+        /* ─── PROGRAMS ─── */
+        #programs { background: var(--dark); }
+        .programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+
+        .prog-card { position: relative; overflow: hidden; cursor: pointer; }
+        .prog-card::before {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 3px; background: var(--red);
+            transform: scaleX(0); transform-origin: left;
+            transition: transform .3s; z-index: 3;
+        }
+        .prog-card:hover::before { transform: scaleX(1); }
+        .prog-img { height: 420px; overflow: hidden; }
+        .prog-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: brightness(.5) saturate(.8);
+            transition: transform .5s, filter .5s;
+        }
+        .prog-card:hover .prog-img img { transform: scale(1.05); filter: brightness(.3) saturate(.6); }
+        .prog-body {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 32px;
+            background: linear-gradient(to top, rgba(10,10,10,.92) 0%, transparent 60%);
+        }
+        .prog-tag {
+            display: inline-block; background: var(--red); color: var(--white);
+            font-family: 'Barlow Condensed', sans-serif; font-size: 10px;
+            font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+            padding: 3px 10px; margin-bottom: 12px; width: fit-content;
+        }
+        .prog-title { font-size: 30px; color: var(--white); margin-bottom: 10px; }
+        .prog-desc {
+            font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.65;
+            max-height: 0; overflow: hidden;
+            transition: max-height .4s, margin-bottom .4s, opacity .4s;
+            margin-bottom: 0; opacity: 0;
+        }
+        .prog-card:hover .prog-desc { max-height: 120px; margin-bottom: 18px; opacity: 1; }
+        .prog-features {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            max-height: 0; overflow: hidden;
+            transition: max-height .4s .05s, margin-bottom .4s, opacity .4s .05s;
+            margin-bottom: 0; opacity: 0;
+        }
+        .prog-card:hover .prog-features { max-height: 80px; margin-bottom: 18px; opacity: 1; }
+        .prog-feat {
+            font-size: 11px; font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+            color: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.15); padding: 3px 10px;
+        }
+        .prog-arrow {
+            display: flex; align-items: center; gap: 8px;
+            font-family: 'Barlow Condensed', sans-serif; font-size: 12px;
+            font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+            color: var(--red); opacity: 0; transform: translateX(-8px);
+            transition: opacity .3s, transform .3s;
+        }
+        .prog-card:hover .prog-arrow { opacity: 1; transform: translateX(0); }
+
+        /* ─── SCHEDULE ─── */
+        #schedule { background: var(--black); }
+        .schedule-wrapper { overflow-x: auto; padding-bottom: 20px; }
+        .schedule-table { 
+            width: 100%; min-width: 800px; border-collapse: collapse; text-align: left; 
+        }
+        .schedule-table th, .schedule-table td { 
+            padding: 20px; border: 1px solid var(--dark3); 
+        }
+        .schedule-table th { 
+            font-family: 'Barlow Condensed', sans-serif; font-size: 16px; 
+            letter-spacing: .1em; color: var(--red); text-transform: uppercase; 
+            background: var(--dark); 
+        }
+        .schedule-table td { 
+            font-size: 14px; color: var(--white); background: var(--dark2); 
+            vertical-align: top; transition: background .3s;
+        }
+        .schedule-table td:hover { background: var(--mid); cursor: default; }
+        .class-time { font-weight: 700; color: var(--light); display: block; margin-bottom: 4px; font-size: 12px; }
+        .class-name { font-weight: 600; color: var(--white); display: block; margin-bottom: 8px; }
+        .class-empty { color: var(--muted); font-style: italic; font-size: 13px; }
+
+        /* ─── COACHES ─── */
+        #coaches { background: var(--dark); }
+        .coaches-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .coach-card { 
+            background: var(--dark2); padding: 0; border: 1px solid var(--dark3); 
+            text-align: center; transition: transform .3s, border-color .3s;
+        }
+        .coach-card:hover { transform: translateY(-5px); border-color: var(--red); }
+        .coach-img { 
+            width: 100%; height: 350px; object-fit: cover; 
+            filter: grayscale(0.8); transition: filter .4s; 
+            background: #fff; /* added to support transparent vectors */
+        }
+        .coach-card:hover .coach-img { filter: grayscale(0); }
+        .coach-info { padding: 32px 24px; }
+        .coach-name { 
+            font-family: 'Barlow Condensed', sans-serif; font-size: 26px; 
+            font-weight: 700; color: var(--white); text-transform: uppercase; margin-bottom: 6px; 
+        }
+        .coach-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+        /* ─── TESTIMONIALS ─── */
+        #testimonials { background: var(--black); }
+        .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+        .testi-card {
+            background: var(--dark); padding: 36px;
+            border-top: 3px solid transparent;
+            transition: border-color .3s, background .3s;
+        }
+        .testi-card:hover { background: var(--dark2); border-color: var(--red); }
+        .testi-qmark {
+            font-family: 'Barlow Condensed', sans-serif; font-size: 80px;
+            font-weight: 900; color: var(--red); line-height: .8;
+            margin-bottom: 20px; opacity: .5;
+        }
+        .testi-text {
+            font-size: 15px; font-weight: 300;
+            color: rgba(255,255,255,.7); line-height: 1.75;
+            margin-bottom: 28px; font-style: italic;
+        }
+        .testi-author {
+            display: flex; align-items: center; gap: 14px;
+            border-top: 1px solid var(--dark3); padding-top: 20px;
+        }
+        .testi-avatar { width: 46px; height: 46px; object-fit: cover; filter: grayscale(1); background: #fff; }
+        .testi-name {
+            font-family: 'Barlow Condensed', sans-serif; font-size: 16px;
+            font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--white);
+        }
+        .testi-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+        .testi-stars { margin-left: auto; color: var(--red); font-size: 12px; letter-spacing: 2px; }
+
+        /* ─── CTA ─── */
+        #cta { background: var(--dark); }
+        .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--dark3); }
+        .cta-left { position: relative; overflow: hidden; }
+        .cta-left img { width: 100%; height: 100%; min-height: 600px; object-fit: cover; filter: brightness(.4) saturate(.7); }
+        .cta-left::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(192,57,43,.25) 0%, transparent 60%);
+        }
+        .cta-left::before {
+            content: ''; position: absolute; top: 0; bottom: 0; right: -1px;
+            width: 48px; background: var(--dark);
+            clip-path: polygon(100% 0, 100% 100%, 0 100%, 100% 0); z-index: 3;
+        }
+        .cta-left-overlay {
+            position: absolute; inset: 0; z-index: 2;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 48px;
+        }
+        .cta-left-overlay .display { font-size: 56px; color: var(--white); line-height: 1.1; margin-bottom: 16px; }
+        .cta-left-overlay p { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.65; }
+        .cta-right { padding: 64px 56px; }
+        .cta-right .section-title { font-size: 48px; margin-bottom: 32px; line-height: 1.1; }
+
+        .form-lbl {
+            display: block;
+            font-family: 'Barlow Condensed', sans-serif; font-size: 10px;
+            font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+            color: var(--muted); margin-bottom: 8px;
+        }
+        .form-input, .form-select {
+            width: 100%; padding: 14px 16px;
+            background: var(--black);
+            border: none; border-bottom: 1px solid var(--mid);
+            color: var(--white); font-family: 'Barlow', sans-serif; font-size: 15px;
+            outline: none; transition: border-color .2s; appearance: none;
+        }
+        .form-input::placeholder { color: var(--muted); }
+        .form-input:focus, .form-select:focus { border-color: var(--red); }
+        .form-select { cursor: pointer; }
+        .form-select option { background: var(--dark2); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .form-group { margin-bottom: 28px; }
+        .form-submit {
+            width: 100%; padding: 18px 32px;
+            background: var(--red); color: var(--white);
+            font-family: 'Barlow Condensed', sans-serif; font-size: 15px;
+            font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+            border: none; cursor: pointer; transition: background .2s;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+        }
+        .form-submit:hover { background: var(--red-h); }
+        .form-note { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.6; }
+
+        /* ─── FOOTER ─── */
+        footer { background: var(--dark); border-top: 1px solid var(--dark3); }
+        .footer-top {
+            max-width: 1400px; margin: 0 auto; padding: 72px 40px 48px;
+            display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 60px;
+            border-bottom: 1px solid var(--dark3); margin-bottom: 0;
+        }
+        .footer-tagline { font-size: 14px; color: var(--muted); line-height: 1.75; margin: 16px 0 28px; max-width: 320px; }
+        .socials { display: flex; gap: 12px; }
+        .social-link {
+            width: 36px; height: 36px; background: var(--dark3);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--muted); font-size: 14px; text-decoration: none;
+            transition: background .2s, color .2s;
+        }
+        .social-link:hover { background: var(--red); color: var(--white); }
+        .footer-col h4 {
+            font-family: 'Barlow Condensed', sans-serif; font-size: 13px;
+            font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+            color: var(--white); margin-bottom: 20px;
+        }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-contact li { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+        .footer-contact i { color: var(--red); margin-top: 2px; width: 14px; }
+        .footer-bottom {
+            max-width: 1400px; margin: 0 auto; padding: 24px 40px;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+        }
+        .footer-bottom p { font-size: 12px; color: var(--muted); }
+        .footer-legal { display: flex; gap: 24px; list-style: none; }
+        .footer-legal a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color .2s; }
+        .footer-legal a:hover { color: var(--red); }
+
+        /* ─── TOAST ─── */
+        .toast {
+            position: fixed; bottom: 28px; right: 28px;
+            background: var(--dark2); color: var(--white);
+            padding: 16px 24px; font-size: 13px;
+            border-left: 3px solid var(--red);
+            box-shadow: 0 8px 32px rgba(0,0,0,.5); z-index: 9999;
+            opacity: 0; transform: translateY(10px);
+            transition: opacity .3s, transform .3s;
+            max-width: 360px; pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(-24px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .55s, transform .55s; }
+        .reveal.visible { opacity: 1; transform: none; }
+        .d1 { transition-delay: .1s; }
+        .d2 { transition-delay: .2s; }
+        .d3 { transition-delay: .3s; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1100px) {
+            .programs-grid, .testi-grid, .coaches-grid { grid-template-columns: 1fr 1fr; }
+            .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .cta-grid { grid-template-columns: 1fr; }
+            .cta-left { display: none; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            .nav-links, .btn.nav-cta { display: none; }
+            .hamburger { display: block; }
+            .wrap { padding: 0 20px; }
+            .hero-content { padding: 0 20px 60px; }
+            section { padding: 64px 0; }
+            .programs-grid, .testi-grid, .coaches-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .cta-right { padding: 40px 24px; }
+            .footer-top { padding: 48px 20px 40px; grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { padding: 20px; flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <nav>
+            <a href="#home" class="logo">
+                <img src="https://spartanstrikingacademy.com/wp-content/uploads/sites/333/2023/04/spartan-striking-academy-shareable-logo.png" alt="Spartan Striking Academy">
+            </a>
+            <ul class="nav-links" id="nav-list"></ul>
+            <div class="nav-right">
+                <a href="#cta" class="btn btn-red nav-cta">Join Now</a>
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars" id="ham-icon"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div id="mobile-nav-list"></div>
+        <a href="#cta" class="btn btn-red" id="mobile-cta">Join Now</a>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <img src="https://spartanstrikingacademy.com/wp-content/uploads/sites/333/2023/06/DSC02159.jpg" alt="Training">
+        </div>
+        <div class="hero-slash"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow"><div class="label">Women-only training academy</div></div>
+            <h1 class="display">
+                Become a<br>
+                <span class="accent">Modern</span><br>
+                Warrior
+            </h1>
+            <p class="hero-sub">Premium Muay Thai &amp; Functional high-intensity interval training designed exclusively for women. Build strength, technique, and confidence that follows you everywhere.</p>
+            <div class="hero-ctas">
+                <a href="#cta" class="btn btn-red"><i class="fas fa-calendar-check"></i> Book Your First Class</a>
+                <a href="#programs" class="btn btn-ghost">View Programs <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-num">600<em>+</em></div>
+                    <div class="hero-stat-label">Active Members</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">4.9<em>★</em></div>
+                    <div class="hero-stat-label">Avg Rating</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">6<em>yr</em></div>
+                    <div class="hero-stat-label">Est. 2019</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">50<em>+</em></div>
+                    <div class="hero-stat-label">Weekly Classes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <section id="programs">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div class="label">The Spartan Method</div>
+                <h2 class="section-title display">Choose Your <span class="accent">Path</span></h2>
+            </div>
+        </div>
+        <div class="programs-grid" id="programs-grid"></div>
+    </section>
+
+    <section id="schedule">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div class="label">Plan Your Week</div>
+                <h2 class="section-title display">Class <span class="accent">Schedule</span></h2>
+            </div>
+            <div class="schedule-wrapper reveal">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                            <th>Saturday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Morning</td>
+                            <td><span class="class-time">6:00 AM</span><span class="class-name">Muay Thai Fund.</span><span class="class-time">7:30 AM</span><span class="class-name">Functional high-intensity interval training</span></td>
+                            <td><span class="class-time">6:00 AM</span><span class="class-name">Warrior Combo</span></td>
+                            <td><span class="class-time">6:00 AM</span><span class="class-name">Muay Thai Fund.</span><span class="class-time">7:30 AM</span><span class="class-name">Functional high-intensity interval training</span></td>
+                            <td><span class="class-time">6:00 AM</span><span class="class-name">Warrior Combo</span></td>
+                            <td><span class="class-time">6:00 AM</span><span class="class-name">Functional high-intensity interval training</span></td>
+                            <td><span class="class-time">8:00 AM</span><span class="class-name">Warrior Combo</span><span class="class-time">9:30 AM</span><span class="class-name">Open Mat</span></td>
+                        </tr>
+                        <tr>
+                            <td>Evening</td>
+                            <td><span class="class-time">5:30 PM</span><span class="class-name">Functional high-intensity interval training</span><span class="class-time">7:00 PM</span><span class="class-name">Muay Thai Fund.</span></td>
+                            <td><span class="class-time">6:00 PM</span><span class="class-name">Warrior Combo</span></td>
+                            <td><span class="class-time">5:30 PM</span><span class="class-name">Functional high-intensity interval training</span><span class="class-time">7:00 PM</span><span class="class-name">Muay Thai Fund.</span></td>
+                            <td><span class="class-time">6:00 PM</span><span class="class-name">Warrior Combo</span></td>
+                            <td><span class="class-time">5:30 PM</span><span class="class-name">Muay Thai Fund.</span></td>
+                            <td><span class="class-empty">No Evening Classes</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="coaches">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div class="label">Learn from the Best</div>
+                <h2 class="section-title display">Our <span class="accent">Coaches</span></h2>
+            </div>
+            <div class="coaches-grid" id="coaches-grid"></div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div class="label">Sisterhood Stories</div>
+                <h2 class="section-title display">Real Women.<br><span class="accent">Real Results.</span></h2>
+            </div>
+            <div class="testi-grid" id="testi-grid"></div>
+        </div>
+    </section>
+
+    <section id="cta">
+        <div class="wrap">
+            <div class="cta-grid reveal">
+                <div class="cta-left">
+                    <img src="https://spartanstrikingacademy.com/wp-content/uploads/sites/333/2023/06/DSC01881.jpg" alt="Training">
+                    <div class="cta-left-overlay">
+                        <div class="display" style="font-size:56px;color:var(--white);line-height:1.1;margin-bottom:16px">Start Your<br><span style="color:var(--red)">Training</span><br>Today.</div>
+                        <p style="font-size:14px;color:rgba(255,255,255,.55);line-height:1.65">No experience required. Show up, train hard,<br>and see what you're made of.</p>
+                    </div>
+                </div>
+                <div class="cta-right">
+                    <div class="label" style="margin-bottom:8px">Get started</div>
+                    <h2 class="display section-title" style="font-size:48px;margin-bottom:36px;line-height:1.1">Book Your<br><span class="accent">First Class</span></h2>
+                    <form id="cta-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-lbl">First Name</label>
+                                <input type="text" class="form-input" placeholder="First Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-lbl">Last Name</label>
+                                <input type="text" class="form-input" placeholder="Last Name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-lbl">Email Address</label>
+                                <input type="email" class="form-input" placeholder="email@address.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-lbl">Phone Number</label>
+                                <input type="tel" class="form-input" placeholder="(555) 555-5555" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-lbl">Location</label>
+                            <select class="form-select" required>
+                                <option value="" disabled selected>Select a location…</option>
+                                <option>Richmond Hill, ON</option>
+                                <option>Markham, ON</option>
+                                <option>Stouffville, ON</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-lbl">Preferred Program</label>
+                            <select class="form-select" required>
+                                <option value="" disabled selected>Select a program…</option>
+                                <option>Muay Thai Fundamentals</option>
+                                <option>Functional high-intensity interval training</option>
+                                <option>Warrior Combo</option>
+                                <option>Not sure — need guidance</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="form-submit"><i class="fas fa-bolt"></i> Book My Class</button>
+                        <p class="form-note">We'll contact you within 24 hours. No spam, ever.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <div>
+                <a href="#home" class="logo" style="margin-bottom:0">
+                    <img src="https://spartanstrikingacademy.com/wp-content/uploads/sites/333/2023/04/spartan-striking-academy-shareable-logo.png" alt="Spartan Striking Academy">
+                </a>
+                <p class="footer-tagline">Empowering modern women through premium Muay Thai and Functional high-intensity interval training. Join the Spartan Sisterhood.</p>
+                <div class="socials">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <ul class="footer-links" id="footer-programs"></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Academy</h4>
+                <ul class="footer-links" id="footer-academy"></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i><span>70 Newkirk Rd, Richmond Hill, ON L4C 3G3</span></li>
+                    <li><i class="fas fa-map-marker-alt"></i><span>240 Riviera Dr Unit 2, Markham, ON L3R 5M1</span></li>
+                    <li><i class="fas fa-map-marker-alt"></i><span>6276 Main Street, Stouffville, ON L4A1G7</span></li>
+                    <li><i class="fas fa-phone"></i><span>416-904-3620</span></li>
+                    <li><i class="fas fa-envelope"></i><span>spartanstrikingacademy@gmail.com</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SpartanFitnessAcademy. All rights reserved.</p>
+            <ul class="footer-legal" id="footer-legal"></ul>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const navItems = [
+            { label:"Home", href:"#home" },{ label:"Programs", href:"#programs" },
+            { label:"Schedule", href:"#schedule" },{ label:"Coaches", href:"#coaches" },
+            { label:"Sisterhood", href:"#testimonials" }
+        ];
+        
+        const programs = [
+            { title:"Muay Thai Fundamentals", desc:"Master the art of eight limbs. Women-only classes focused on technique, power, and confidence that follows you everywhere.", icon:"fa-fist-raised", features:["Beginner-friendly","Small group classes","Personalised feedback","Progress tracking"], image:"https://spartanstrikingacademy.com/wp-content/uploads/sites/333/2020/03/bg-circle-3.jpg" },
+            { title:"Functional high-intensity interval training", desc:"Science-backed interval training built for women's physiology. Burn fat, build lean strength, leave every session energised.", icon:"fa-bolt", features:["Metabolic conditioning","Strength & cardio","Injury prevention","Scalable intensity"], image:"https://spartanstrikingacademy.com/wp-content/uploads/sites/333/2023/06/DSC01875-819x1024.jpg", popular:true },
+            { title:"Warrior Combo", desc:"Our most-loved program: Muay Thai technique fused with Functional high-intensity interval training for a complete mind-body transformation.", icon:"fa-crown", features:["Hybrid training","Advanced modules","Sparring drills","Community access"], image:"https://spartanstrikingacademy.com/wp-content/uploads/sites/333/2023/08/womens-muay-supportive-768x538.jpg" }
+        ];
+
+        const coaches = [
+            { name:"Placeholder Name", role:"Head Striking Coach", desc:"Placeholder text for coach description. Focuses on proper technique, movement, and building a strong foundation in Muay Thai.", image:"https://cdn.vectorstock.com/i/500p/82/33/gray-female-headshot-placeholder-vector-24138233.jpg" },
+            { name:"Placeholder Name", role:"HIIT & Conditioning", desc:"Placeholder text for coach description. Dedicated to pushing your cardiovascular limits and building explosive power.", image:"https://cdn.vectorstock.com/i/500p/82/33/gray-female-headshot-placeholder-vector-24138233.jpg" },
+            { name:"Placeholder Name", role:"Warrior Combo Coach", desc:"Placeholder text for coach description. Specializes in blending striking flows with functional bodyweight movements.", image:"https://cdn.vectorstock.com/i/500p/82/33/gray-female-headshot-placeholder-vector-24138233.jpg" }
+        ];
+        
+        const testimonials = [
+            { name:"User", role:"Placeholder Role", text:"Placeholder text for user review. This will be updated with a real testimonial soon.", avatar:"https://static.vecteezy.com/system/resources/thumbnails/022/014/184/small/user-icon-member-login-isolated-vector.jpg" },
+            { name:"User", role:"Placeholder Role", text:"Placeholder text for user review. This will be updated with a real testimonial soon.", avatar:"https://static.vecteezy.com/system/resources/thumbnails/022/014/184/small/user-icon-member-login-isolated-vector.jpg" },
+            { name:"User", role:"Placeholder Role", text:"Placeholder text for user review. This will be updated with a real testimonial soon.", avatar:"https://static.vecteezy.com/system/resources/thumbnails/022/014/184/small/user-icon-member-login-isolated-vector.jpg" }
+        ];
+        
+        const footerPrograms = ["Muay Thai Fundamentals","Functional high-intensity interval training","Warrior Combo","Private Training","Corporate Wellness"];
+        const footerAcademy  = ["About Us","Our Coaches","Facility Tour","Success Stories","Careers"];
+        const footerLegal    = ["Privacy Policy","Terms of Service","Code of Conduct","Accessibility"];
+        const marqueeWords   = ["Muay Thai","Functional high-intensity interval training","Women Only","Warrior Combo","Personal Training","Heavy Bag Work","Community","Certified Coaches","Muay Thai","Functional high-intensity interval training","Women Only","Warrior Combo","Personal Training","Heavy Bag Work","Community","Certified Coaches"];
+
+        document.getElementById('nav-list').innerHTML = navItems.map(i=>`<li><a href="${i.href}">${i.label}</a></li>`).join('');
+        document.getElementById('mobile-nav-list').innerHTML = navItems.map(i=>`<a href="${i.href}">${i.label}</a>`).join('');
+        document.getElementById('marquee-track').innerHTML = marqueeWords.map(t=>`<span class="marquee-item">${t}</span>`).join('');
+        
+        document.getElementById('programs-grid').innerHTML = programs.map(p=>`
+            <div class="prog-card reveal">
+                <div class="prog-img"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>
+                <div class="prog-body">
+                    ${p.popular?'<span class="prog-tag">Most Popular</span>':''}
+                    <h3 class="prog-title display">${p.title}</h3>
+                    <p class="prog-desc">${p.desc}</p>
+                    <div class="prog-features">${p.features.map(f=>`<span class="prog-feat">${f}</span>`).join('')}</div>
+                    <div class="prog-arrow">Learn More <i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>`).join('');
+            
+        document.getElementById('coaches-grid').innerHTML = coaches.map((c,i)=>`
+            <div class="coach-card reveal d${i+1}">
+                <img src="${c.image}" alt="${c.name}" class="coach-img" loading="lazy">
+                <div class="coach-info">
+                    <h3 class="coach-name">${c.name}</h3>
+                    <div class="label" style="margin-bottom:12px;">${c.role}</div>
+                    <p class="coach-desc">${c.desc}</p>
+                </div>
+            </div>`).join('');
+            
+        document.getElementById('testi-grid').innerHTML = testimonials.map((t,i)=>`
+            <div class="testi-card reveal d${i+1}">
+                <div class="testi-qmark">"</div>
+                <p class="testi-text">${t.text}</p>
+                <div class="testi-author">
+                    <img src="${t.avatar}" class="testi-avatar" alt="${t.name}" loading="lazy">
+                    <div><div class="testi-name">${t.name}</div><div class="testi-meta">${t.role}</div></div>
+                    <div class="testi-stars">★★★★★</div>
+                </div>
+            </div>`).join('');
+            
+        document.getElementById('footer-programs').innerHTML = footerPrograms.map(i=>`<li><a href="#">${i}</a></li>`).join('');
+        document.getElementById('footer-academy').innerHTML  = footerAcademy.map(i=>`<li><a href="#">${i}</a></li>`).join('');
+        document.getElementById('footer-legal').innerHTML    = footerLegal.map(i=>`<li><a href="#">${i}</a></li>`).join('');
+
+        const observer = new IntersectionObserver(entries=>{
+            entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+        },{threshold:.1});
+        document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+        document.addEventListener('click', e=>{
+            const a = e.target.closest('a[href^="#"]');
+            if(a){ e.preventDefault(); const t=document.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth'}); document.getElementById('mobile-drawer').classList.remove('open'); document.getElementById('ham-icon').className='fas fa-bars'; }
+            const pc = e.target.closest('.prog-card');
+            if(pc){ document.querySelector('#cta').scrollIntoView({behavior:'smooth'}); showToast(`Interested in ${pc.querySelector('.prog-title').textContent}? Book an intro class below.`); }
+        });
+
+        document.getElementById('hamburger').addEventListener('click',()=>{
+            const d=document.getElementById('mobile-drawer'), ic=document.getElementById('ham-icon');
+            d.classList.toggle('open'); ic.className=d.classList.contains('open')?'fas fa-times':'fas fa-bars';
+        });
+
+        window.addEventListener('scroll',()=>{ document.getElementById('main-header').classList.toggle('scrolled',window.scrollY>80); });
+
+        document.getElementById('cta-form').addEventListener('submit',e=>{
+            e.preventDefault(); showToast("You're in. We'll reach out within 24 hours to book your first class."); e.target.reset();
+        });
+
+        function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),4500); }
+    </script>
+</body>
+</html>
